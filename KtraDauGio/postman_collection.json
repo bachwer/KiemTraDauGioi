@@ -1,0 +1,132 @@
+{
+	"info": {
+		"_postman_id": "ktra-dau-gio-api-collection",
+		"name": "KtraDauGio API Collection",
+		"description": "API Collection for testing KtraDauGio project - Auth and User endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Auth APIs",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"testuser\",\n    \"password\": \"password123\",\n    \"email\": \"testuser@example.com\",\n    \"phone\": \"0123456789\"\n}"
+						},
+						"url": {
+							"raw": "localhost:8080/api/v1/auth/register",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "auth", "register"]
+						},
+						"description": "Register a new user account"
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"testuser\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "localhost:8080/api/v1/auth/login",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "auth", "login"]
+						},
+						"description": "Login and get access/refresh tokens. Copy the accessToken for the /me endpoint and refreshToken for the refresh endpoint."
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh Token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"refreshToken\": \"YOUR_REFRESH_TOKEN_HERE\""
+						},
+						"url": {
+							"raw": "localhost:8080/api/v1/auth/refreshToken",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "auth", "refreshToken"]
+						},
+						"description": "Refresh access token using refresh token from login response"
+					},
+					"response": []
+				}
+			],
+			"description": "Authentication related endpoints"
+		},
+		{
+			"name": "User APIs",
+			"item": [
+				{
+					"name": "Get Current User Info",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "YOUR_ACCESS_TOKEN_HERE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer YOUR_ACCESS_TOKEN_HERE",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:8080/api/v1/user/me",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "user", "me"]
+						},
+						"description": "Get current user information (requires valid access token)"
+					},
+					"response": []
+				}
+			],
+			"description": "User related endpoints"
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "localhost:8080",
+			"type": "string"
+		}
+	]
+}
